@@ -2,16 +2,12 @@ import argparse
 import html
 import json
 import os
-import random
-import re
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-REPO = "Tunnn-204/Tunnn-204"
 STATE_PATH = "data/state.json"
 WEATHER_SVG = "assets/weather.svg"
 PET_SVG = "assets/pet.svg"
-README_PATH = "README.md"
 VN_TZ = timezone(timedelta(hours=7))
 
 WMO_DESC = {
@@ -35,12 +31,6 @@ WMO_DESC = {
     99: ("Dông mạnh", "storm"),
 }
 
-WIN_LINES = [
-    (0, 1, 2), (3, 4, 5), (6, 7, 8),
-    (0, 3, 6), (1, 4, 7), (2, 5, 8),
-    (0, 4, 8), (2, 4, 6),
-]
-
 
 def default_state():
     now_iso = datetime.now(VN_TZ).isoformat()
@@ -52,14 +42,8 @@ def default_state():
             "level": 1,
             "xp": 20,
             "interactions": 1,
-            "last_action": "@Tunnn-204 vừa đón Mochi về nhà 🩵",
+            "last_action": "@Tunnn-204 vừa đón Mochi về nhà",
             "last_decay": now_iso,
-        },
-        "ttt": {
-            "board": [""] * 9,
-            "status": "playing",
-            "last_move": "Chưa có nước đi nào — bạn đi trước (❌)!",
-            "scores": {"players": 0, "bot": 0, "draws": 0},
         },
         "weather_cache": {
             "temp": 29,
@@ -70,10 +54,15 @@ def default_state():
 
 
 def load_state():
+    base = default_state()
     if os.path.exists(STATE_PATH):
         with open(STATE_PATH, "r", encoding="utf-8") as f:
-            return json.load(f)
-    return default_state()
+            saved = json.load(f)
+        if isinstance(saved.get("pet"), dict):
+            base["pet"].update(saved["pet"])
+        if isinstance(saved.get("weather_cache"), dict):
+            base["weather_cache"].update(saved["weather_cache"])
+    return base
 
 
 def save_state(state):
@@ -136,7 +125,7 @@ def weather_icon_svg(kind, is_night):
             {orb}
             <path d="M 338 70 H 374 A 10 10 0 0 0 374 50 A 13 13 0 0 0 349 47 A 11 11 0 0 0 338 70 Z" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
           </g>"""
-    if kind == "rain" or kind == "storm":
+    if kind in ("rain", "storm"):
         bolt = (
             '<polygon points="359,66 353,78 360,78 356,88 368,74 361,74" fill="#facc15"/>'
             if kind == "storm"
@@ -163,23 +152,23 @@ def render_weather_svg(weather):
     is_night = hour >= 18 or hour < 5
 
     if 5 <= hour < 11:
-        greeting = "Chào buổi sáng ☀️"
+        greeting = "Chào buổi sáng"
         g1, g2, g3 = "#f0f9ff", "#e0f2fe", "#bae6fd"
         title_col, sub_col, pill_bg = "#1e3a5f", "#475569", "#ffffff"
     elif 11 <= hour < 14:
-        greeting = "Chào buổi trưa 🌤️"
+        greeting = "Chào buổi trưa"
         g1, g2, g3 = "#ecfeff", "#e0f2fe", "#bfdbfe"
         title_col, sub_col, pill_bg = "#1e3a5f", "#475569", "#ffffff"
     elif 14 <= hour < 18:
-        greeting = "Chào buổi chiều ⛅"
+        greeting = "Chào buổi chiều"
         g1, g2, g3 = "#f0f9ff", "#dbeafe", "#c7d2fe"
         title_col, sub_col, pill_bg = "#1e3a5f", "#475569", "#ffffff"
     elif 18 <= hour < 22:
-        greeting = "Chào buổi tối 🌙"
+        greeting = "Chào buổi tối"
         g1, g2, g3 = "#1e293b", "#1e3a5f", "#172554"
         title_col, sub_col, pill_bg = "#f0f9ff", "#bae6fd", "#0f172a"
     else:
-        greeting = "Cú đêm chăm chỉ 🌌"
+        greeting = "Chào cú đêm"
         g1, g2, g3 = "#0f172a", "#1e293b", "#1e3a5f"
         title_col, sub_col, pill_bg = "#e0f2fe", "#93c5fd", "#0b1120"
 
@@ -200,8 +189,8 @@ def render_weather_svg(weather):
     </clipPath>
   </defs>
   <style>
-    .w-badge {{ font: 700 10px 'Segoe UI', system-ui, sans-serif; fill: #38bdf8; letter-spacing: 0.8px; }}
-    .w-greet {{ font: 800 21px 'Segoe UI', system-ui, sans-serif; fill: {title_col}; }}
+    .w-badge {{ font: 700 10px 'Segoe UI', system-ui, sans-serif; fill: #38bdf8; letter-spacing: 0.9px; }}
+    .w-greet {{ font: 800 22px 'Segoe UI', system-ui, sans-serif; fill: {title_col}; }}
     .w-clock {{ font: 600 13px 'SFMono-Regular', Consolas, monospace; fill: {sub_col}; }}
     .w-temp  {{ font: 800 38px 'Segoe UI', system-ui, sans-serif; fill: {temp_col}; }}
     .w-meta  {{ font: 600 12px 'Segoe UI', system-ui, sans-serif; fill: {sub_col}; }}
@@ -217,11 +206,11 @@ def render_weather_svg(weather):
     <circle cx="40" cy="165" r="75" fill="#60a5fa" opacity="0.16"/>
     <rect x="0.75" y="0.75" width="418.5" height="173.5" rx="15.5" stroke="{border_col}" stroke-opacity="0.65" stroke-width="1.5"/>
 
-    <rect x="22" y="22" width="166" height="23" rx="11.5" fill="{pill_bg}" fill-opacity="0.75" stroke="#7dd3fc" stroke-opacity="0.5"/>
-    <text x="34" y="37" class="w-badge">📍 TP. HỒ CHÍ MINH</text>
+    <rect x="22" y="22" width="136" height="23" rx="11.5" fill="{pill_bg}" fill-opacity="0.75" stroke="#7dd3fc" stroke-opacity="0.5"/>
+    <text x="90" y="37" text-anchor="middle" class="w-badge">TP. HỒ CHÍ MINH</text>
 
     <text x="22" y="80" class="w-greet">{html.escape(greeting)}</text>
-    <text x="22" y="104" class="w-clock">🕒 {time_str} GMT+7 · {date_str}</text>
+    <text x="22" y="104" class="w-clock">{time_str} GMT+7 · {date_str}</text>
 
     <rect x="22" y="124" width="234" height="28" rx="10" fill="{pill_bg}" fill-opacity="0.65" stroke="#93c5fd" stroke-opacity="0.4"/>
     <text x="34" y="142" class="w-meta">{html.escape(desc)} · Độ ẩm {weather["humidity"]}%</text>
@@ -237,7 +226,7 @@ def render_weather_svg(weather):
 
 
 # ---------------------------------------------------------
-# 2. NUÔI THÚ ẢO CHUNG (TAMAGOTCHI XANH PASTEL)
+# 2. NUÔI THÚ ẢO CHUNG (MOCHI)
 # ---------------------------------------------------------
 def decay_pet_if_needed(pet):
     now = datetime.now(VN_TZ)
@@ -259,20 +248,20 @@ def handle_pet_action(state, action, user):
         pet["hunger"] = min(100, pet["hunger"] + 22)
         pet["mood"] = min(100, pet["mood"] + 6)
         pet["xp"] += 15
-        pet["last_action"] = f"@{user} vừa cho {pet['name']} ăn bánh 🍰"
-        reply = f"Cảm ơn @{user}! {pet['name']} đã măm măm ngon lành (Độ no: {pet['hunger']}%, Tâm trạng: {pet['mood']}%)."
+        pet["last_action"] = f"@{user} vừa cho {pet['name']} ăn"
+        reply = f"Cảm ơn @{user}. {pet['name']} đã ăn no (Độ no: {pet['hunger']}%, Tâm trạng: {pet['mood']}%)."
     elif action == "play":
         pet["mood"] = min(100, pet["mood"] + 22)
         pet["hunger"] = max(5, pet["hunger"] - 5)
         pet["xp"] += 15
-        pet["last_action"] = f"@{user} vừa xoa đầu & chơi cùng {pet['name']} 🩵"
-        reply = f"Yay! {pet['name']} rất thích chơi với @{user} (Tâm trạng: {pet['mood']}%, Độ no: {pet['hunger']}%)."
+        pet["last_action"] = f"@{user} vừa chơi cùng {pet['name']}"
+        reply = f"Cảm ơn @{user} đã chơi cùng {pet['name']} (Tâm trạng: {pet['mood']}%, Độ no: {pet['hunger']}%)."
     elif action == "nap":
         pet["mood"] = min(100, pet["mood"] + 12)
         pet["hunger"] = min(100, pet["hunger"] + 8)
         pet["xp"] += 10
-        pet["last_action"] = f"@{user} vừa ru {pet['name']} ngủ trưa 💤"
-        reply = f"{pet['name']} vừa chợp mắt một chút nhờ @{user} (Độ no: {pet['hunger']}%, Tâm trạng: {pet['mood']}%)."
+        pet["last_action"] = f"@{user} vừa ru {pet['name']} ngủ"
+        reply = f"{pet['name']} vừa nghỉ ngơi một chút nhờ @{user} (Độ no: {pet['hunger']}%, Tâm trạng: {pet['mood']}%)."
     else:
         return "Lệnh chăm thú không hợp lệ."
 
@@ -280,7 +269,7 @@ def handle_pet_action(state, action, user):
     while pet["xp"] >= 100:
         pet["xp"] -= 100
         pet["level"] += 1
-        reply += f" 🎉 Chúc mừng! {pet['name']} vừa lên **Level {pet['level']}**!"
+        reply += f" {pet['name']} vừa lên **Level {pet['level']}**."
     return reply
 
 
@@ -292,23 +281,23 @@ def render_pet_svg(pet):
     last_act = html.escape(pet["last_action"][:56])
 
     if hunger < 35:
-        status_txt, status_col = "Đang đói bụng 🍰", "#f97316"
+        status_txt, status_col = "Đang đói bụng", "#f97316"
         face = (
             '<circle cx="106" cy="116" r="4" fill="#1e3a5f"/>'
             '<circle cx="144" cy="116" r="4" fill="#1e3a5f"/>'
             '<path d="M 118 131 Q 125 124 132 131" stroke="#1e3a5f" stroke-width="2.5" stroke-linecap="round" fill="none"/>'
         )
-        deco = '<text x="166" y="84" font-size="18" class="float-deco">💭🍰</text>'
+        deco = ""
     elif mood < 40:
-        status_txt, status_col = "Hơi buồn ngủ 💤", "#6366f1"
+        status_txt, status_col = "Hơi buồn ngủ", "#6366f1"
         face = (
             '<path d="M 100 118 Q 106 122 112 118" stroke="#1e3a5f" stroke-width="2.5" stroke-linecap="round" fill="none"/>'
             '<path d="M 138 118 Q 144 122 150 118" stroke="#1e3a5f" stroke-width="2.5" stroke-linecap="round" fill="none"/>'
             '<circle cx="125" cy="129" r="3" fill="#1e3a5f"/>'
         )
-        deco = '<text x="170" y="82" font-size="16" fill="#3b82f6" font-weight="700" class="float-deco">Zzz</text>'
+        deco = '<text x="168" y="82" font-size="14" fill="#3b82f6" font-weight="700" class="float-deco">Zzz</text>'
     else:
-        status_txt, status_col = "Vui vẻ & Khỏe mạnh ✨", "#0284c7"
+        status_txt, status_col = "Vui vẻ & Khỏe mạnh", "#0284c7"
         face = (
             '<g class="blink">'
             '<circle cx="106" cy="115" r="4.5" fill="#1e3a5f"/>'
@@ -318,7 +307,7 @@ def render_pet_svg(pet):
             '</g>'
             '<path d="M 118 124 Q 125 131 132 124" stroke="#1e3a5f" stroke-width="2.5" stroke-linecap="round" fill="none"/>'
         )
-        deco = '<text x="172" y="82" font-size="16" class="float-deco">🩵</text>'
+        deco = ""
 
     bar_w = 530
     hunger_w = max(10, int(bar_w * hunger / 100))
@@ -368,202 +357,47 @@ def render_pet_svg(pet):
     <rect width="850" height="205" fill="url(#pBg)"/>
     <rect x="0.75" y="0.75" width="848.5" height="203.5" rx="15.5" stroke="#bae6fd" stroke-width="1.5"/>
 
-    <!-- Khung nhà nhỏ của Mochi bên trái -->
     <rect x="22" y="20" width="206" height="165" rx="14" fill="#ffffff" fill-opacity="0.75" stroke="#bae6fd" stroke-width="1.3"/>
     <ellipse cx="125" cy="158" rx="46" ry="9" fill="#bae6fd" opacity="0.65"/>
 
-    <!-- Bé Mochi xanh pastel -->
     <g class="bounce">
-      <!-- Tai mèo bo tròn -->
       <path d="M 86 92 L 94 70 L 112 84 Z" fill="#93c5fd" stroke="#60a5fa" stroke-width="1.5" stroke-linejoin="round"/>
       <path d="M 164 92 L 156 70 L 138 84 Z" fill="#93c5fd" stroke="#60a5fa" stroke-width="1.5" stroke-linejoin="round"/>
-      <!-- Thân tròn mềm -->
       <path d="M 75 126 C 75 90 96 78 125 78 C 154 78 175 90 175 126 C 175 147 156 154 125 154 C 94 154 75 147 75 126 Z" fill="url(#bodyGrad)" stroke="#60a5fa" stroke-width="1.8"/>
-      <!-- Điểm sáng bóng -->
       <ellipse cx="102" cy="94" rx="12" ry="5" transform="rotate(-18 102 94)" fill="#ffffff" opacity="0.6"/>
-      <!-- Má hồng -->
       <ellipse cx="94" cy="124" rx="7" ry="4" fill="#fda4af" opacity="0.65"/>
       <ellipse cx="156" cy="124" rx="7" ry="4" fill="#fda4af" opacity="0.65"/>
       {face}
     </g>
     {deco}
 
-    <!-- Bảng chỉ số bên phải -->
     <text x="256" y="46" class="p-title">{html.escape(pet["name"])}</text>
     <rect x="332" y="28" width="58" height="22" rx="11" fill="#ffffff" stroke="#93c5fd"/>
     <text x="361" y="43" text-anchor="middle" class="p-lv">Lv.{level}</text>
 
-    <rect x="646" y="26" width="174" height="26" rx="13" fill="#ffffff" fill-opacity="0.88" stroke="#bae6fd"/>
-    <text x="733" y="43" text-anchor="middle" class="p-badge">{html.escape(status_txt)}</text>
+    <rect x="656" y="26" width="164" height="26" rx="13" fill="#ffffff" fill-opacity="0.88" stroke="#bae6fd"/>
+    <text x="738" y="43" text-anchor="middle" class="p-badge">{html.escape(status_txt)}</text>
 
-    <!-- Độ no -->
-    <text x="256" y="80" class="p-stat">🍰 Độ no (Hunger)</text>
+    <text x="256" y="80" class="p-stat">Độ no (Hunger)</text>
     <text x="786" y="80" text-anchor="end" class="p-val">{hunger}%</text>
     <rect x="256" y="88" width="{bar_w}" height="12" rx="6" fill="#ffffff" stroke="#bae6fd"/>
     <rect x="256" y="88" width="{hunger_w}" height="12" rx="6" fill="#38bdf8"/>
 
-    <!-- Tâm trạng -->
-    <text x="256" y="122" class="p-stat">🩵 Tâm trạng (Mood)</text>
+    <text x="256" y="122" class="p-stat">Tâm trạng (Mood)</text>
     <text x="786" y="122" text-anchor="end" class="p-val">{mood}%</text>
     <rect x="256" y="130" width="{bar_w}" height="12" rx="6" fill="#ffffff" stroke="#bae6fd"/>
     <rect x="256" y="130" width="{mood_w}" height="12" rx="6" fill="#60a5fa"/>
 
-    <!-- Thanh EXP mỏng -->
     <rect x="256" y="152" width="{bar_w}" height="5" rx="2.5" fill="#e2e8f0"/>
     <rect x="256" y="152" width="{xp_w}" height="5" rx="2.5" fill="#818cf8"/>
 
-    <text x="256" y="180" class="p-log">⚡ {last_act} · Tổng lượt chăm: {pet.get("interactions", 1)}</text>
+    <text x="256" y="180" class="p-log">{last_act} · Tổng lượt chăm: {pet.get("interactions", 1)}</text>
   </g>
 </svg>
 """
     os.makedirs(os.path.dirname(PET_SVG), exist_ok=True)
     with open(PET_SVG, "w", encoding="utf-8") as f:
         f.write(svg)
-
-
-# ---------------------------------------------------------
-# 3. CỜ CARO 3x3 (TIC-TAC-TOE CỘNG ĐỒNG)
-# ---------------------------------------------------------
-def check_winner(board):
-    for a, b, c in WIN_LINES:
-        if board[a] and board[a] == board[b] == board[c]:
-            return board[a]
-    if "" not in board:
-        return "draw"
-    return None
-
-
-def pick_bot_move(board):
-    empty = [i for i, v in enumerate(board) if v == ""]
-    if not empty:
-        return None
-    # 1. Đánh thắng ngay nếu có cơ hội
-    for i in empty:
-        board[i] = "O"
-        if check_winner(board) == "O":
-            board[i] = ""
-            return i
-        board[i] = ""
-    # 2. Chặn người chơi nếu sắp thắng
-    for i in empty:
-        board[i] = "X"
-        if check_winner(board) == "X":
-            board[i] = ""
-            return i
-        board[i] = ""
-    # 3. Chọn ngẫu nhiên ô còn trống để khách có cơ hội thắng
-    return random.choice(empty)
-
-
-def handle_ttt_action(state, cmd, user):
-    ttt = state["ttt"]
-    if cmd == "reset":
-        ttt["board"] = [""] * 9
-        ttt["status"] = "playing"
-        ttt["last_move"] = f"@{user} vừa mở ván mới — mời bạn đi trước (❌)!"
-        return f"Đã tạo bàn cờ mới theo yêu cầu của @{user}! Quay lại trang profile để đánh nước đầu tiên nhé."
-
-    if cmd.startswith("move:"):
-        try:
-            idx = int(cmd.split(":")[1])
-        except ValueError:
-            return "Ô cờ không hợp lệ."
-
-        if ttt["status"] != "playing":
-            return "Ván cờ này đã kết thúc! Bạn hãy bấm **Chơi ván mới** trên profile để reset bàn cờ nhé."
-        if idx < 0 or idx > 8 or ttt["board"][idx] != "":
-            return f"Ô số {idx + 1} đã được đánh rồi! Hãy chọn một ô trống khác nhé."
-
-        ttt["board"][idx] = "X"
-        result = check_winner(ttt["board"])
-        if result == "X":
-            ttt["status"] = "win_X"
-            ttt["scores"]["players"] += 1
-            ttt["last_move"] = f"🏆 @{user} đánh ô {idx + 1} và **CHIẾN THẮNG**!"
-            return f"Chúc mừng @{user}! Bạn đã hạ gục Bot và ghi 1 điểm cho đội Khách 🎉"
-        if result == "draw":
-            ttt["status"] = "draw"
-            ttt["scores"]["draws"] += 1
-            ttt["last_move"] = f"🤝 @{user} đánh ô {idx + 1} — Ván đấu **HÒA**!"
-            return f"Nước đi hay đấy @{user}! Ván này kết thúc với tỷ số hòa 🤝"
-
-        bot_idx = pick_bot_move(ttt["board"])
-        if bot_idx is not None:
-            ttt["board"][bot_idx] = "O"
-            bot_res = check_winner(ttt["board"])
-            if bot_res == "O":
-                ttt["status"] = "win_O"
-                ttt["scores"]["bot"] += 1
-                ttt["last_move"] = f"🤖 @{user} đi ô {idx + 1}, Bot đáp ô {bot_idx + 1} và **THẮNG**!"
-                return f"Bot vừa lật kèo ở ô {bot_idx + 1} mất rồi @{user} ơi 😅 Bấm Chơi ván mới để phục thù nhé!"
-            if bot_res == "draw":
-                ttt["status"] = "draw"
-                ttt["scores"]["draws"] += 1
-                ttt["last_move"] = f"🤝 @{user} đi ô {idx + 1}, Bot đi ô {bot_idx + 1} — **HÒA**!"
-                return f"Ván đấu hòa sau nước đi của @{user} và Bot 🤝"
-            ttt["last_move"] = f"🎮 @{user} đánh ô {idx + 1} · Bot đáp ô {bot_idx + 1}"
-            return f"Đã ghi nhận nước đi ở ô {idx + 1} của @{user}! Bot vừa đánh ô {bot_idx + 1}, mời quay lại profile xem bàn cờ."
-
-    return "Lệnh cờ caro không hợp lệ."
-
-
-def build_ttt_markdown(ttt):
-    board = ttt["board"]
-    status = ttt["status"]
-    scores = ttt["scores"]
-
-    def cell_md(i):
-        v = board[i]
-        if v == "X":
-            return "❌"
-        if v == "O":
-            return "⭕"
-        if status != "playing":
-            return "⬜"
-        url = (
-            f"https://github.com/{REPO}/issues/new"
-            f"?title=ttt:move:{i}"
-            f"&body=B%E1%BA%A5m%20**Submit%20new%20issue**%20%C4%91%E1%BB%83%20%C4%91%C3%A1nh%20%C3%B4%20s%E1%BB%91%20{i + 1}%20nh%C3%A9!"
-        )
-        return f"[🩵]({url})"
-
-    reset_url = (
-        f"https://github.com/{REPO}/issues/new"
-        f"?title=ttt:reset"
-        f"&body=B%E1%BA%A5m%20**Submit%20new%20issue**%20%C4%91%E1%BB%83%20t%E1%BA%A1o%20v%C3%A1n%20m%E1%BB%9Bi!"
-    )
-
-    lines = [
-        "<!-- TTT_START -->",
-        '<div align="center">',
-        "",
-        f"> {ttt['last_move']}",
-        "",
-        "| | | |",
-        " :---: | :---: | :---: ",
-        f"| {cell_md(0)} | {cell_md(1)} | {cell_md(2)} |",
-        f"| {cell_md(3)} | {cell_md(4)} | {cell_md(5)} |",
-        f"| {cell_md(6)} | {cell_md(7)} | {cell_md(8)} |",
-        "",
-        f"🏆 **Khách:** `{scores['players']}` · 🤖 **Bot:** `{scores['bot']}` · 🤝 **Hòa:** `{scores['draws']}` · [🔄 Chơi ván mới]({reset_url})",
-        "",
-        "</div>",
-        "<!-- TTT_END -->",
-    ]
-    return "\n".join(lines)
-
-
-def update_readme_ttt(ttt):
-    if not os.path.exists(README_PATH):
-        return
-    with open(README_PATH, "r", encoding="utf-8") as f:
-        content = f.read()
-    new_block = build_ttt_markdown(ttt)
-    pattern = r"<!-- TTT_START -->.*?<!-- TTT_END -->"
-    if re.search(pattern, content, flags=re.DOTALL):
-        updated = re.sub(pattern, new_block, content, flags=re.DOTALL)
-        with open(README_PATH, "w", encoding="utf-8") as f:
-            f.write(updated)
 
 
 def main():
@@ -582,8 +416,6 @@ def main():
         user = args.user.strip() or "guest"
         if title.startswith("pet:"):
             reply = handle_pet_action(state, title.split(":", 1)[1], user)
-        elif title.startswith("ttt:"):
-            reply = handle_ttt_action(state, title.split(":", 1)[1], user)
     else:
         decay_pet_if_needed(state["pet"])
 
@@ -592,7 +424,6 @@ def main():
 
     render_weather_svg(weather)
     render_pet_svg(state["pet"])
-    update_readme_ttt(state["ttt"])
     save_state(state)
 
     if args.reply_file and reply:
