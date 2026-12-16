@@ -6,9 +6,9 @@
 
 <!-- BENTO_ROW_START -->
 <div align="center">
-  <img src="./assets/weather.svg" width="49%" alt="Weather &amp; Greeting" />
+  <img src="./assets/weather.svg" width="48%" alt="Weather &amp; Greeting" />
   <a href="https://open.spotify.com/playlist/08khQ55xpAz392s5sZ71sb" target="_blank">
-    <img src="./assets/vinyl.svg" width="49%" alt="Spotify Vinyl Player" />
+    <img src="./assets/vinyl.svg" width="48%" alt="Spotify Vinyl Player" />
   </a>
 </div>
 <!-- BENTO_ROW_END -->
@@ -25,12 +25,6 @@ const tun = {
   tools: ["MySQL", "Docker", "Git", "GitHub Actions", "Figma"]
 };
 ```
-
----
-
-### Spotify Playlist
-
-Bấm vào thẻ đĩa than ở đầu trang hoặc mở trực tiếp tại đây: [Nghe playlist trên Spotify](https://open.spotify.com/playlist/08khQ55xpAz392s5sZ71sb)
 
 ---
 
