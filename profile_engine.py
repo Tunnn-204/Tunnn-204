@@ -11,9 +11,9 @@ from datetime import datetime, timedelta, timezone
 # Đổi thành link Spotify Playlist của bạn
 DEFAULT_PLAYLIST_URL = os.environ.get(
     "SPOTIFY_PLAYLIST_URL",
-    "https://open.spotify.com/playlist/37i9dQZF1DWWQRwui0ExPn",
+    "https://open.spotify.com/playlist/08khQ55xpAz392s5sZ71sb",
 )
-DEFAULT_PLAYLIST_NAME = "Lofi Coding Beats"
+DEFAULT_PLAYLIST_NAME = "Tun's Playlist"
 DEFAULT_PLAYLIST_SUB = "Spotify Playlist · Click để nghe"
 
 STATE_PATH = "data/state.json"
