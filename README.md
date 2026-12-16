@@ -10,6 +10,8 @@
 
 <!-- Hiệu ứng gõ chữ (Typing SVG) -->
 <div align="center">
+  <img src="./banner.svg" width="100%" alt="Tunnn-204 Banner" />
+</div>
   <a href="https://github.com/Tunnn-204">
     <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&width=650&lines=Hi+there%2C+I'm+Tun+%F0%9F%91%8B;Full-Stack+Web+Developer+%26+Builder;Crafting+modern+UI+%26+scalable+backends;Always+learning%2C+always+shipping+%F0%9F%9A%80" alt="Typing SVG" />
   </a>
