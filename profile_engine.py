@@ -8,13 +8,12 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-# Đổi thành link Spotify Playlist của bạn
 DEFAULT_PLAYLIST_URL = os.environ.get(
     "SPOTIFY_PLAYLIST_URL",
     "https://open.spotify.com/playlist/08khQ55xpAz392s5sZ71sb",
 )
 DEFAULT_PLAYLIST_NAME = "Tun's Playlist"
-DEFAULT_PLAYLIST_SUB = "Spotify Playlist · Click để nghe"
+DEFAULT_PLAYLIST_SUB = "Spotify · Click để nghe"
 
 STATE_PATH = "data/state.json"
 WEATHER_SVG = "assets/weather.svg"
@@ -279,7 +278,6 @@ def fetch_spotify_music(cache):
     client_secret = os.environ.get("SPOTIFY_CLIENT_SECRET", "").strip()
     refresh_token = os.environ.get("SPOTIFY_REFRESH_TOKEN", "").strip()
 
-    # Chế độ 1: Có Spotify API Secrets -> Lấy đúng bài đang phát / mới nghe
     if client_id and client_secret and refresh_token:
         try:
             token = fetch_spotify_token(client_id, client_secret, refresh_token)
@@ -324,7 +322,6 @@ def fetch_spotify_music(cache):
         except Exception:
             pass
 
-    # Chế độ 2: Không cần API key -> Lấy đúng tên Playlist từ Spotify oEmbed
     playlist_url = DEFAULT_PLAYLIST_URL
     try:
         oembed = "https://open.spotify.com/oembed?url=" + urllib.parse.quote(playlist_url, safe="")
@@ -340,7 +337,13 @@ def fetch_spotify_music(cache):
                 "progress": 0.62,
             }
     except Exception:
-        return cache
+        return {
+            "badge": "SPOTIFY PLAYLIST",
+            "title": cache.get("title") or DEFAULT_PLAYLIST_NAME,
+            "artist": DEFAULT_PLAYLIST_SUB,
+            "url": playlist_url,
+            "progress": 0.62,
+        }
 
 
 def render_vinyl_svg(music):
@@ -468,9 +471,9 @@ def update_readme_music_link(music):
     new_block = (
         "<!-- BENTO_ROW_START -->\n"
         '<div align="center">\n'
-        '  <img src="./assets/weather.svg" width="49%" alt="Weather &amp; Greeting" />\n'
+        '  <img src="./assets/weather.svg" width="48%" alt="Weather &amp; Greeting" />\n'
         f'  <a href="{music_url}" target="_blank">\n'
-        '    <img src="./assets/vinyl.svg" width="49%" alt="Spotify Vinyl Player" />\n'
+        '    <img src="./assets/vinyl.svg" width="48%" alt="Spotify Vinyl Player" />\n'
         "  </a>\n"
         "</div>\n"
         "<!-- BENTO_ROW_END -->"
