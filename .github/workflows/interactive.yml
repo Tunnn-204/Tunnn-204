@@ -15,7 +15,6 @@ jobs:
   update-profile:
     if: >-
       github.event_name != 'issues' ||
-      startsWith(github.event.issue.title, 'ttt:') ||
       startsWith(github.event.issue.title, 'pet:')
     runs-on: ubuntu-latest
     permissions:
@@ -42,9 +41,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/ data/ README.md
+          git add assets/ data/
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update interactive profile widgets"
+            git commit -m "chore: update weather and pet widgets"
             git push
           fi
 
