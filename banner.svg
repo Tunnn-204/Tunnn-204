@@ -61,57 +61,47 @@
   </style>
 
   <g clip-path="url(#rounded)">
-    
     <rect width="850" height="220" fill="url(#bgGrad)" />
     <rect width="850" height="220" fill="url(#grid)" />
 
-    
     <circle class="orb-move" cx="165" cy="55" r="175" fill="url(#glow1)" />
     <circle class="orb-move" cx="705" cy="185" r="190" fill="url(#glow2)" />
 
-    
     <rect x="0.75" y="0.75" width="848.5" height="218.5" rx="15.5" stroke="#bae6fd" stroke-width="1.5" />
 
-    
     <rect x="44" y="34" width="154" height="24" rx="12" fill="#ffffff" fill-opacity="0.78" stroke="#93c5fd" stroke-width="1" />
     <circle class="pulse" cx="58" cy="46" r="3.5" fill="#38bdf8" />
     <text x="69" y="50" class="badge-txt">OPEN TO COLLAB</text>
 
-    
     <text x="44" y="116" class="title" fill="url(#titleGrad)">TUNNN-204</text>
 
-    
-    <text x="46" y="148" class="subtitle">&gt; Full-Stack Web Dev • UI/UX • Automation</text>
-    <rect class="blink" x="424" y="135" width="9" height="16" rx="1.5" fill="#60a5fa" />
+    <text x="46" y="148" class="subtitle">&gt; Software Engineering • Web Dev</text>
+    <rect class="blink" x="344" y="135" width="9" height="16" rx="1.5" fill="#60a5fa" />
 
-    
     <text x="46" y="184" class="code-txt" fill="#475569">React · TypeScript · Next.js · Node.js · Python · Docker</text>
 
-    
     <g class="float-card">
       <rect x="520" y="38" width="286" height="144" rx="12" fill="#ffffff" fill-opacity="0.82" stroke="#bae6fd" stroke-width="1.4" />
-      
       <circle cx="538" cy="55" r="4.5" fill="#fda4af" />
       <circle cx="552" cy="55" r="4.5" fill="#fcd34d" />
       <circle cx="566" cy="55" r="4.5" fill="#86efac" />
       <text x="695" y="59" class="code-txt" fill="#64748b">profile.ts</text>
       <line x1="520" y1="68" x2="806" y2="68" stroke="#e0f2fe" stroke-width="1.2" />
 
-      
       <text x="536" y="92" class="code-txt" fill="#6366f1">export const</text>
-      <text x="626" y="92" class="code-txt" fill="#0284c7">dev</text>
-      <text x="652" y="92" class="code-txt" fill="#64748b">= {</text>
+      <text x="628" y="92" class="code-txt" fill="#0284c7">dev</text>
+      <text x="656" y="92" class="code-txt" fill="#64748b">= {</text>
 
       <text x="552" y="114" class="code-txt" fill="#475569">name:</text>
-      <text x="596" y="114" class="code-txt" fill="#0d9488">"Tun"</text>
-      <text x="633" y="114" class="code-txt" fill="#64748b">,</text>
+      <text x="594" y="114" class="code-txt" fill="#0d9488">"Tùng"</text>
+      <text x="641" y="114" class="code-txt" fill="#64748b">,</text>
 
-      <text x="552" y="136" class="code-txt" fill="#475569">vibe:</text>
-      <text x="596" y="136" class="code-txt" fill="#3b82f6">"Clean UI + Fast Code"</text>
-      <text x="756" y="136" class="code-txt" fill="#64748b">,</text>
+      <text x="552" y="136" class="code-txt" fill="#475569">role:</text>
+      <text x="594" y="136" class="code-txt" fill="#3b82f6">"SE Student"</text>
+      <text x="684" y="136" class="code-txt" fill="#64748b">,</text>
 
-      <text x="552" y="158" class="code-txt" fill="#475569">status:</text>
-      <text x="610" y="158" class="code-txt" fill="#0ea5e9">"Shipping 🚀"</text>
+      <text x="552" y="158" class="code-txt" fill="#475569">focus:</text>
+      <text x="602" y="158" class="code-txt" fill="#0ea5e9">"Web Dev &amp; UI/UX"</text>
 
       <text x="536" y="174" class="code-txt" fill="#64748b">};</text>
     </g>
