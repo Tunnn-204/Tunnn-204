@@ -1,29 +1,29 @@
 <svg width="850" height="220" viewBox="0 0 850 220" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="850" y2="220" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#090d16" />
-      <stop offset="50%" stop-color="#0f172a" />
-      <stop offset="100%" stop-color="#090d16" />
+      <stop offset="0%" stop-color="#f0f9ff" />
+      <stop offset="50%" stop-color="#e0f2fe" />
+      <stop offset="100%" stop-color="#dbeafe" />
     </linearGradient>
 
     <linearGradient id="titleGrad" x1="0" y1="0" x2="360" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38bdf8" />
-      <stop offset="50%" stop-color="#818cf8" />
-      <stop offset="100%" stop-color="#2dd4bf" />
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="55%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#60a5fa" />
     </linearGradient>
 
     <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28" />
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0" />
     </radialGradient>
 
     <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.25" />
-      <stop offset="100%" stop-color="#818cf8" stop-opacity="0" />
+      <stop offset="0%" stop-color="#a5f3fc" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#a5f3fc" stop-opacity="0" />
     </radialGradient>
 
     <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.5" />
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#bae6fd" stroke-width="1" opacity="0.55" />
     </pattern>
 
     <clipPath id="rounded">
@@ -33,9 +33,9 @@
 
   <style>
     .title { font: 800 44px 'Segoe UI', system-ui, -apple-system, sans-serif; letter-spacing: 2px; }
-    .subtitle { font: 500 15px 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; fill: #94a3b8; }
+    .subtitle { font: 500 15px 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; fill: #334155; }
     .code-txt { font: 500 12px 'SFMono-Regular', Consolas, monospace; }
-    .badge-txt { font: 600 11px 'Segoe UI', system-ui, sans-serif; fill: #38bdf8; letter-spacing: 1px; }
+    .badge-txt { font: 700 11px 'Segoe UI', system-ui, sans-serif; fill: #0284c7; letter-spacing: 1px; }
 
     .float-card { animation: float 5s ease-in-out infinite; }
     .blink { animation: blink 1s step-end infinite; }
@@ -66,15 +66,15 @@
     <rect width="850" height="220" fill="url(#grid)" />
 
     
-    <circle class="orb-move" cx="170" cy="60" r="170" fill="url(#glow1)" />
-    <circle class="orb-move" cx="700" cy="180" r="190" fill="url(#glow2)" />
+    <circle class="orb-move" cx="165" cy="55" r="175" fill="url(#glow1)" />
+    <circle class="orb-move" cx="705" cy="185" r="190" fill="url(#glow2)" />
 
     
-    <rect x="0.75" y="0.75" width="848.5" height="218.5" rx="15.5" stroke="#334155" stroke-opacity="0.7" stroke-width="1.5" />
+    <rect x="0.75" y="0.75" width="848.5" height="218.5" rx="15.5" stroke="#bae6fd" stroke-width="1.5" />
 
     
-    <rect x="44" y="34" width="150" height="24" rx="12" fill="#0ea5e9" fill-opacity="0.12" stroke="#38bdf8" stroke-opacity="0.35" />
-    <circle class="pulse" cx="58" cy="46" r="3.5" fill="#22c55e" />
+    <rect x="44" y="34" width="154" height="24" rx="12" fill="#ffffff" fill-opacity="0.78" stroke="#93c5fd" stroke-width="1" />
+    <circle class="pulse" cx="58" cy="46" r="3.5" fill="#38bdf8" />
     <text x="69" y="50" class="badge-txt">OPEN TO COLLAB</text>
 
     
@@ -82,38 +82,38 @@
 
     
     <text x="46" y="148" class="subtitle">&gt; Full-Stack Web Dev • UI/UX • Automation</text>
-    <rect class="blink" x="424" y="135" width="9" height="16" rx="1.5" fill="#38bdf8" />
+    <rect class="blink" x="424" y="135" width="9" height="16" rx="1.5" fill="#60a5fa" />
 
     
-    <text x="46" y="184" class="code-txt" fill="#64748b">React · TypeScript · Next.js · Node.js · Python · Docker</text>
+    <text x="46" y="184" class="code-txt" fill="#475569">React · TypeScript · Next.js · Node.js · Python · Docker</text>
 
     
     <g class="float-card">
-      <rect x="520" y="38" width="286" height="144" rx="12" fill="#0b1120" fill-opacity="0.88" stroke="#334155" stroke-width="1.2" />
+      <rect x="520" y="38" width="286" height="144" rx="12" fill="#ffffff" fill-opacity="0.82" stroke="#bae6fd" stroke-width="1.4" />
       
-      <circle cx="538" cy="55" r="4.5" fill="#ef4444" />
-      <circle cx="552" cy="55" r="4.5" fill="#eab308" />
-      <circle cx="566" cy="55" r="4.5" fill="#22c55e" />
-      <text x="695" y="59" class="code-txt" fill="#475569">profile.ts</text>
-      <line x1="520" y1="68" x2="806" y2="68" stroke="#1e293b" stroke-width="1" />
+      <circle cx="538" cy="55" r="4.5" fill="#fda4af" />
+      <circle cx="552" cy="55" r="4.5" fill="#fcd34d" />
+      <circle cx="566" cy="55" r="4.5" fill="#86efac" />
+      <text x="695" y="59" class="code-txt" fill="#64748b">profile.ts</text>
+      <line x1="520" y1="68" x2="806" y2="68" stroke="#e0f2fe" stroke-width="1.2" />
 
       
-      <text x="536" y="92" class="code-txt" fill="#818cf8">export const</text>
-      <text x="626" y="92" class="code-txt" fill="#38bdf8">dev</text>
-      <text x="652" y="92" class="code-txt" fill="#94a3b8">= {</text>
+      <text x="536" y="92" class="code-txt" fill="#6366f1">export const</text>
+      <text x="626" y="92" class="code-txt" fill="#0284c7">dev</text>
+      <text x="652" y="92" class="code-txt" fill="#64748b">= {</text>
 
-      <text x="552" y="114" class="code-txt" fill="#94a3b8">name:</text>
-      <text x="596" y="114" class="code-txt" fill="#34d399">"Tun"</text>
-      <text x="633" y="114" class="code-txt" fill="#94a3b8">,</text>
+      <text x="552" y="114" class="code-txt" fill="#475569">name:</text>
+      <text x="596" y="114" class="code-txt" fill="#0d9488">"Tun"</text>
+      <text x="633" y="114" class="code-txt" fill="#64748b">,</text>
 
-      <text x="552" y="136" class="code-txt" fill="#94a3b8">vibe:</text>
-      <text x="596" y="136" class="code-txt" fill="#f472b6">"Clean UI + Fast Code"</text>
-      <text x="756" y="136" class="code-txt" fill="#94a3b8">,</text>
+      <text x="552" y="136" class="code-txt" fill="#475569">vibe:</text>
+      <text x="596" y="136" class="code-txt" fill="#3b82f6">"Clean UI + Fast Code"</text>
+      <text x="756" y="136" class="code-txt" fill="#64748b">,</text>
 
-      <text x="552" y="158" class="code-txt" fill="#94a3b8">status:</text>
-      <text x="610" y="158" class="code-txt" fill="#fbbf24">"Shipping 🚀"</text>
+      <text x="552" y="158" class="code-txt" fill="#475569">status:</text>
+      <text x="610" y="158" class="code-txt" fill="#0ea5e9">"Shipping 🚀"</text>
 
-      <text x="536" y="174" class="code-txt" fill="#94a3b8">};</text>
+      <text x="536" y="174" class="code-txt" fill="#64748b">};</text>
     </g>
   </g>
 </svg>
