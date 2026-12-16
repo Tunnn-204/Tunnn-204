@@ -1,28 +1,16 @@
-<!-- Banner sóng động màu xanh pastel -->
+<!-- Banner sóng động xanh pastel -->
 <div align="center">
-  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:e0f2fe,50:bae6fd,100:93c5fd&height=210&section=header&text=Tunnn-204&fontSize=65&fontColor=1e3a5f&animation=fadeIn&fontAlignY=38&desc=Full-Stack%20Developer%20%7C%20UI%2FUX%20Enthusiast&descAlignY=62&descSize=18" />
+  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:e0f2fe,50:bae6fd,100:93c5fd&height=190&section=header&text=Tunnn-204&fontSize=62&fontColor=1e3a5f&animation=fadeIn&fontAlignY=38&desc=Software%20Engineering%20Student%20%7C%20Web%20Developer&descAlignY=63&descSize=18" />
 </div>
 
-<!-- Hiệu ứng gõ chữ (Typing SVG) -->
-<div align="center">
-  <a href="https://github.com/Tunnn-204">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=60A5FA&center=true&vCenter=true&width=650&lines=Hi+there%2C+I'm+Tun+%F0%9F%91%8B;Full-Stack+Web+Developer+%26+Builder;Crafting+modern+UI+%26+scalable+backends;Always+learning%2C+always+shipping+%F0%9F%9A%80" alt="Typing SVG" />
-  </a>
-</div>
-
-<br/>
-
-<!-- Khối giới thiệu dạng TypeScript -->
 ### 🩵 About Me
 
 ```ts
 const tun = {
-  username: "Tunnn-204",
-  role: "Software Engineering Student & Full-Stack Developer",
-  code: ["TypeScript", "JavaScript", "Python", "PHP", "Java", "C++"],
-  frontend: ["React", "Next.js", "Vite", "Tailwind CSS"],
-  backend: ["Node.js", "Express", "MySQL", "REST API"],
-  tools: ["Docker", "Git", "GitHub Actions", "Figma", "VS Code"],
-  currentFocus: "Building interactive web apps & clean system architecture",
-  funFact: "Code chạy mượt nhất là sau 12h đêm ☕"
+  name: "Huỳnh Thế Tùng",
+  role: "Software Engineering Student",
+  focus: ["Web Development", "UI/UX", "Software Engineering"],
+  languages: ["TypeScript", "JavaScript", "Python", "PHP", "Java", "C++"],
+  frameworks: ["React", "Next.js", "Vite", "Tailwind CSS", "Node.js"],
+  tools: ["MySQL", "Docker", "Git", "GitHub Actions", "Figma"]
 };
