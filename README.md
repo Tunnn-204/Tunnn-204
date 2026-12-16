@@ -4,10 +4,14 @@
 
 <br/>
 
+<!-- BENTO_ROW_START -->
 <div align="center">
-  <img src="./assets/weather.svg" width="49%" alt="Weather & Greeting" />
-  <img src="./vinyl.svg" width="49%" alt="Lofi Vinyl Player" />
+  <img src="./assets/weather.svg" width="49%" alt="Weather &amp; Greeting" />
+  <a href="https://open.spotify.com/playlist/37i9dQZF1DWWQRwui0ExPn" target="_blank">
+    <img src="./assets/vinyl.svg" width="49%" alt="Spotify Vinyl Player" />
+  </a>
 </div>
+<!-- BENTO_ROW_END -->
 
 ### About Me
 
@@ -21,6 +25,18 @@ const tun = {
   tools: ["MySQL", "Docker", "Git", "GitHub Actions", "Figma"]
 };
 ```
+
+---
+
+### Spotify Playlist
+
+Bấm vào thẻ đĩa than ở trên hoặc chọn một playlist bên dưới để nghe trực tiếp trên Spotify:
+
+| Playlist | Thể loại | Nghe trên Spotify |
+| :--- | :--- | :--- |
+| **Lofi Beats** | Chill / Coding | [Mở playlist](https://open.spotify.com/playlist/37i9dQZF1DWWQRwui0ExPn) |
+| **Deep Focus** | Instrumental / Tập trung | [Mở playlist](https://open.spotify.com/playlist/37i9dQZF1DWZeKCadgRdKQ) |
+| **Late Night Coding** | Electronic / Chill | [Mở playlist](https://open.spotify.com/playlist/37i9dQZF1DX5trt9iWoHgX) |
 
 ---
 
