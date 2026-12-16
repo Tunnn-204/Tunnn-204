@@ -1,0 +1,45 @@
+<svg width="420" height="175" viewBox="0 0 420 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="wBg" x1="0" y1="0" x2="420" y2="175" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#1e3a5f"/>
+    </linearGradient>
+    <clipPath id="wClip">
+      <rect width="420" height="175" rx="16"/>
+    </clipPath>
+  </defs>
+  <style>
+    .w-badge { font: 700 10px 'Segoe UI', system-ui, sans-serif; fill: #38bdf8; letter-spacing: 0.8px; }
+    .w-greet { font: 800 21px 'Segoe UI', system-ui, sans-serif; fill: #e0f2fe; }
+    .w-clock { font: 600 13px 'SFMono-Regular', Consolas, monospace; fill: #93c5fd; }
+    .w-temp  { font: 800 38px 'Segoe UI', system-ui, sans-serif; fill: #7dd3fc; }
+    .w-meta  { font: 600 12px 'Segoe UI', system-ui, sans-serif; fill: #93c5fd; }
+    .float-icon { animation: floatY 3.8s ease-in-out infinite; }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+  </style>
+  <g clip-path="url(#wClip)">
+    <rect width="420" height="175" fill="url(#wBg)"/>
+    <circle cx="370" cy="40" r="85" fill="#7dd3fc" opacity="0.18"/>
+    <circle cx="40" cy="165" r="75" fill="#60a5fa" opacity="0.16"/>
+    <rect x="0.75" y="0.75" width="418.5" height="173.5" rx="15.5" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.5"/>
+
+    <rect x="22" y="22" width="166" height="23" rx="11.5" fill="#0b1120" fill-opacity="0.75" stroke="#7dd3fc" stroke-opacity="0.5"/>
+    <text x="34" y="37" class="w-badge">📍 TP. HỒ CHÍ MINH</text>
+
+    <text x="22" y="80" class="w-greet">Cú đêm chăm chỉ 🌌</text>
+    <text x="22" y="104" class="w-clock">🕒 22:05 GMT+7 · 16/12/2026</text>
+
+    <rect x="22" y="124" width="234" height="28" rx="10" fill="#0b1120" fill-opacity="0.65" stroke="#93c5fd" stroke-opacity="0.4"/>
+    <text x="34" y="142" class="w-meta">Nhiều mây · Độ ẩm 68%</text>
+
+    
+      <g class="float-icon">
+        <path d="M 336 69 H 376 A 10 10 0 0 0 376 49 A 14 14 0 0 0 349 46 A 11 11 0 0 0 336 69 Z" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+      </g>
+    <text x="360" y="142" text-anchor="middle" class="w-temp">28°C</text>
+  </g>
+</svg>
