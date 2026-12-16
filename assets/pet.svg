@@ -71,9 +71,9 @@
 
     <!-- Độ no -->
     <text x="256" y="80" class="p-stat">🍰 Độ no (Hunger)</text>
-    <text x="786" y="80" text-anchor="end" class="p-val">77%</text>
+    <text x="786" y="80" text-anchor="end" class="p-val">85%</text>
     <rect x="256" y="88" width="530" height="12" rx="6" fill="#ffffff" stroke="#bae6fd"/>
-    <rect x="256" y="88" width="408" height="12" rx="6" fill="#38bdf8"/>
+    <rect x="256" y="88" width="450" height="12" rx="6" fill="#38bdf8"/>
 
     <!-- Tâm trạng -->
     <text x="256" y="122" class="p-stat">🩵 Tâm trạng (Mood)</text>
@@ -83,8 +83,8 @@
 
     <!-- Thanh EXP mỏng -->
     <rect x="256" y="152" width="530" height="5" rx="2.5" fill="#e2e8f0"/>
-    <rect x="256" y="152" width="185" height="5" rx="2.5" fill="#818cf8"/>
+    <rect x="256" y="152" width="238" height="5" rx="2.5" fill="#818cf8"/>
 
-    <text x="256" y="180" class="p-log">⚡ @Tunnn-204 vừa xoa đầu &amp; chơi cùng Mochi 🩵 · Tổng lượt chăm: 2</text>
+    <text x="256" y="180" class="p-log">⚡ @Tunnn-204 vừa ru Mochi ngủ trưa 💤 · Tổng lượt chăm: 3</text>
   </g>
 </svg>
