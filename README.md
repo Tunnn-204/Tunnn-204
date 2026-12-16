@@ -7,7 +7,7 @@
 <!-- BENTO_ROW_START -->
 <div align="center">
   <img src="./assets/weather.svg" width="49%" alt="Weather &amp; Greeting" />
-  <a href="https://open.spotify.com/playlist/37i9dQZF1DWWQRwui0ExPn" target="_blank">
+  <a href="https://open.spotify.com/playlist/08khQ55xpAz392s5sZ71sb" target="_blank">
     <img src="./assets/vinyl.svg" width="49%" alt="Spotify Vinyl Player" />
   </a>
 </div>
@@ -30,13 +30,7 @@ const tun = {
 
 ### Spotify Playlist
 
-Bấm vào thẻ đĩa than ở trên hoặc chọn một playlist bên dưới để nghe trực tiếp trên Spotify:
-
-| Playlist | Thể loại | Nghe trên Spotify |
-| :--- | :--- | :--- |
-| **Lofi Beats** | Chill / Coding | [Mở playlist](https://open.spotify.com/playlist/37i9dQZF1DWWQRwui0ExPn) |
-| **Deep Focus** | Instrumental / Tập trung | [Mở playlist](https://open.spotify.com/playlist/37i9dQZF1DWZeKCadgRdKQ) |
-| **Late Night Coding** | Electronic / Chill | [Mở playlist](https://open.spotify.com/playlist/37i9dQZF1DX5trt9iWoHgX) |
+Bấm vào thẻ đĩa than ở đầu trang hoặc mở trực tiếp tại đây: [Nghe playlist trên Spotify](https://open.spotify.com/playlist/08khQ55xpAz392s5sZ71sb)
 
 ---
 
