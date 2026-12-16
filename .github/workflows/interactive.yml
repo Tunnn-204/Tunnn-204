@@ -2,7 +2,7 @@ name: Interactive Profile Engine
 
 on:
   schedule:
-    - cron: "0 * * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
   issues:
     types: [opened]
@@ -30,6 +30,9 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_USER: ${{ github.event.issue.user.login }}
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
         run: |
           python3 profile_engine.py \
             --event "$EVENT_NAME" \
@@ -37,13 +40,13 @@ jobs:
             --user "$ISSUE_USER" \
             --reply-file /tmp/reply.txt
 
-      - name: Commit updated SVG and state
+      - name: Commit updated widgets and state
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/ data/
+          git add assets/ data/ README.md
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update weather and pet widgets"
+            git commit -m "chore: update weather, spotify and pet widgets"
             git push
           fi
 
