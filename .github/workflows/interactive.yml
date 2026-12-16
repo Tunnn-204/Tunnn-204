@@ -1,0 +1,60 @@
+name: Interactive Profile Engine
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+  issues:
+    types: [opened]
+
+concurrency:
+  group: profile-interactive
+  cancel-in-progress: false
+
+jobs:
+  update-profile:
+    if: >-
+      github.event_name != 'issues' ||
+      startsWith(github.event.issue.title, 'ttt:') ||
+      startsWith(github.event.issue.title, 'pet:')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run profile engine
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_USER: ${{ github.event.issue.user.login }}
+        run: |
+          python3 profile_engine.py \
+            --event "$EVENT_NAME" \
+            --title "$ISSUE_TITLE" \
+            --user "$ISSUE_USER" \
+            --reply-file /tmp/reply.txt
+
+      - name: Commit updated SVG and state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/ data/ README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update interactive profile widgets"
+            git push
+          fi
+
+      - name: Reply and close interactive issue
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          if [ -s /tmp/reply.txt ]; then
+            gh issue comment "$ISSUE_NUMBER" --body-file /tmp/reply.txt
+          fi
+          gh issue close "$ISSUE_NUMBER"
