@@ -23,18 +23,9 @@
     .bounce  { animation: bounce 2.6s ease-in-out infinite; }
     .float-deco { animation: deco 2.8s ease-in-out infinite; }
     .blink   { animation: blink 4.2s infinite; transform-origin: 125px 115px; }
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
-    }
-    @keyframes deco {
-      0%, 100% { transform: translateY(0px); opacity: 0.95; }
-      50% { transform: translateY(-8px); opacity: 0.45; }
-    }
-    @keyframes blink {
-      0%, 94%, 100% { transform: scaleY(1); }
-      97% { transform: scaleY(0.1); }
-    }
+    @keyframes bounce { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+    @keyframes deco { 0%, 100% { transform: translateY(0px); opacity: 0.95; } 50% { transform: translateY(-8px); opacity: 0.45; } }
+    @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
   </style>
 
   <g clip-path="url(#pClip)">

@@ -11,7 +11,16 @@
   },
   "weather_cache": {
     "temp": 28,
+    "feels_like": 32,
     "humidity": 69,
+    "wind": 6,
     "code": 3
+  },
+  "music_cache": {
+    "badge": "SPOTIFY PLAYLIST",
+    "title": "My life🤫",
+    "artist": "Spotify · Click để nghe",
+    "url": "https://open.spotify.com/playlist/08khQ55xpAz392s5sZ71sb",
+    "progress": 0.62
   }
 }
