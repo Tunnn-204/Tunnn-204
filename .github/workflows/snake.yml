@@ -7,6 +7,7 @@ on:
   push:
     branches:
       - main
+      - master
 
 jobs:
   generate:
@@ -16,13 +17,13 @@ jobs:
     timeout-minutes: 5
 
     steps:
-      - name: Generate pastel blue snake SVG
+      - name: Generate snake SVG
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=%2360a5fa&color_dots=%23f0f9ff,%23dbeafe,%23bae6fd,%237dd3fc,%2338bdf8
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=%2393c5fd&color_dots=%231e293b,%231e3a5f,%232563eb,%2360a5fa,%23bae6fd
+            dist/github-contribution-grid-snake.svg?color_snake=lightskyblue
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=lightskyblue
 
       - name: Push snake SVG to output branch
         uses: crazy-max/ghaction-github-pages@v4
