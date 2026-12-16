@@ -2,8 +2,8 @@ name: Generate Snake Animation
 
 on:
   schedule:
-    - cron: "0 0 * * *" # Tự động chạy lại vào 00:00 UTC mỗi ngày
-  workflow_dispatch:    # Cho phép bấm chạy thủ công ngay lập tức
+    - cron: "0 0 * * *"
+  workflow_dispatch:
   push:
     branches:
       - main
@@ -16,13 +16,13 @@ jobs:
     timeout-minutes: 5
 
     steps:
-      - name: Generate github-contribution-grid-snake.svg
+      - name: Generate pastel blue snake SVG
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+            dist/github-contribution-grid-snake.svg?color_snake=%2360a5fa&color_dots=%23f0f9ff,%23dbeafe,%23bae6fd,%237dd3fc,%2338bdf8
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=%2393c5fd&color_dots=%231e293b,%231e3a5f,%232563eb,%2360a5fa,%23bae6fd
 
       - name: Push snake SVG to output branch
         uses: crazy-max/ghaction-github-pages@v4
