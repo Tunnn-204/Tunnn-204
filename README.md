@@ -73,3 +73,12 @@ const tun = {
 <div align="center">
   <img width="100%" src="[https://capsule-render.vercel.app/api?type=waving&color=0:93c5fd,50:bae6fd,100:e0f2fe&height=90&section=footer](https://capsule-render.vercel.app/api?type=waving&color=0:93c5fd,50:bae6fd,100:e0f2fe&height=90&section=footer)" />
 </div>
+---
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Tunnn-204/Tunnn-204/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Tunnn-204/Tunnn-204/output/github-contribution-grid-snake.svg" />
+    <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/Tunnn-204/Tunnn-204/output/github-contribution-grid-snake-dark.svg" />
+  </picture>
+</div>
