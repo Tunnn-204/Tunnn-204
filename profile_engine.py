@@ -1,13 +1,26 @@
 import argparse
+import base64
 import html
 import json
 import os
+import re
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
+# Đổi thành link Spotify Playlist của bạn
+DEFAULT_PLAYLIST_URL = os.environ.get(
+    "SPOTIFY_PLAYLIST_URL",
+    "https://open.spotify.com/playlist/37i9dQZF1DWWQRwui0ExPn",
+)
+DEFAULT_PLAYLIST_NAME = "Lofi Coding Beats"
+DEFAULT_PLAYLIST_SUB = "Spotify Playlist · Click để nghe"
+
 STATE_PATH = "data/state.json"
 WEATHER_SVG = "assets/weather.svg"
+VINYL_SVG = "assets/vinyl.svg"
 PET_SVG = "assets/pet.svg"
+README_PATH = "README.md"
 VN_TZ = timezone(timedelta(hours=7))
 
 WMO_DESC = {
@@ -32,6 +45,11 @@ WMO_DESC = {
 }
 
 
+def clip_text(text, max_len):
+    text = (text or "").strip()
+    return text if len(text) <= max_len else text[: max_len - 1].rstrip() + "…"
+
+
 def default_state():
     now_iso = datetime.now(VN_TZ).isoformat()
     return {
@@ -47,8 +65,17 @@ def default_state():
         },
         "weather_cache": {
             "temp": 29,
+            "feels_like": 32,
             "humidity": 72,
+            "wind": 8,
             "code": 1,
+        },
+        "music_cache": {
+            "badge": "SPOTIFY PLAYLIST",
+            "title": DEFAULT_PLAYLIST_NAME,
+            "artist": DEFAULT_PLAYLIST_SUB,
+            "url": DEFAULT_PLAYLIST_URL,
+            "progress": 0.62,
         },
     }
 
@@ -58,10 +85,9 @@ def load_state():
     if os.path.exists(STATE_PATH):
         with open(STATE_PATH, "r", encoding="utf-8") as f:
             saved = json.load(f)
-        if isinstance(saved.get("pet"), dict):
-            base["pet"].update(saved["pet"])
-        if isinstance(saved.get("weather_cache"), dict):
-            base["weather_cache"].update(saved["weather_cache"])
+        for key in ("pet", "weather_cache", "music_cache"):
+            if isinstance(saved.get(key), dict):
+                base[key].update(saved[key])
     return base
 
 
@@ -72,13 +98,13 @@ def save_state(state):
 
 
 # ---------------------------------------------------------
-# 1. THỜI TIẾT + ĐỒNG HỒ / LỜI CHÀO THEO BUỔI
+# 1. THỜI TIẾT + ĐỒNG HỒ / LỜI CHÀO THEO BUỔI (GMT+7)
 # ---------------------------------------------------------
 def fetch_weather(cache):
     url = (
         "https://api.open-meteo.com/v1/forecast"
         "?latitude=10.8231&longitude=106.6297"
-        "&current=temperature_2m,relative_humidity_2m,weather_code"
+        "&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code"
         "&timezone=Asia%2FHo_Chi_Minh"
     )
     try:
@@ -88,7 +114,9 @@ def fetch_weather(cache):
             cur = data.get("current", {})
             return {
                 "temp": round(cur.get("temperature_2m", cache["temp"])),
+                "feels_like": round(cur.get("apparent_temperature", cache.get("feels_like", cache["temp"]))),
                 "humidity": round(cur.get("relative_humidity_2m", cache["humidity"])),
+                "wind": round(cur.get("wind_speed_10m", cache.get("wind", 8))),
                 "code": int(cur.get("weather_code", cache["code"])),
             }
     except Exception:
@@ -176,6 +204,7 @@ def render_weather_svg(weather):
     border_col = "#38bdf8" if is_night else "#bae6fd"
     temp_col = "#7dd3fc" if is_night else "#2563eb"
     icon_markup = weather_icon_svg(kind, is_night)
+    meta_txt = f"{desc} · Cảm giác {weather['feels_like']}°C · Ẩm {weather['humidity']}%"
 
     svg = f"""<svg width="420" height="175" viewBox="0 0 420 175" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -191,9 +220,9 @@ def render_weather_svg(weather):
   <style>
     .w-badge {{ font: 700 10px 'Segoe UI', system-ui, sans-serif; fill: #38bdf8; letter-spacing: 0.9px; }}
     .w-greet {{ font: 800 22px 'Segoe UI', system-ui, sans-serif; fill: {title_col}; }}
-    .w-clock {{ font: 600 13px 'SFMono-Regular', Consolas, monospace; fill: {sub_col}; }}
+    .w-clock {{ font: 600 12.5px 'SFMono-Regular', Consolas, monospace; fill: {sub_col}; }}
     .w-temp  {{ font: 800 38px 'Segoe UI', system-ui, sans-serif; fill: {temp_col}; }}
-    .w-meta  {{ font: 600 12px 'Segoe UI', system-ui, sans-serif; fill: {sub_col}; }}
+    .w-meta  {{ font: 600 11px 'Segoe UI', system-ui, sans-serif; fill: {sub_col}; }}
     .float-icon {{ animation: floatY 3.8s ease-in-out infinite; }}
     @keyframes floatY {{
       0%, 100% {{ transform: translateY(0px); }}
@@ -212,8 +241,8 @@ def render_weather_svg(weather):
     <text x="22" y="80" class="w-greet">{html.escape(greeting)}</text>
     <text x="22" y="104" class="w-clock">{time_str} GMT+7 · {date_str}</text>
 
-    <rect x="22" y="124" width="234" height="28" rx="10" fill="{pill_bg}" fill-opacity="0.65" stroke="#93c5fd" stroke-opacity="0.4"/>
-    <text x="34" y="142" class="w-meta">{html.escape(desc)} · Độ ẩm {weather["humidity"]}%</text>
+    <rect x="22" y="124" width="268" height="28" rx="10" fill="{pill_bg}" fill-opacity="0.65" stroke="#93c5fd" stroke-opacity="0.4"/>
+    <text x="34" y="142" class="w-meta">{html.escape(meta_txt)}</text>
 
     {icon_markup}
     <text x="360" y="142" text-anchor="middle" class="w-temp">{weather["temp"]}°C</text>
@@ -226,7 +255,235 @@ def render_weather_svg(weather):
 
 
 # ---------------------------------------------------------
-# 2. NUÔI THÚ ẢO CHUNG (MOCHI)
+# 2. ĐĨA THAN SPOTIFY (ĐỒNG BỘ PLAYLIST HOẶC NOW PLAYING)
+# ---------------------------------------------------------
+def fetch_spotify_token(client_id, client_secret, refresh_token):
+    auth = base64.b64encode(f"{client_id}:{client_secret}".encode("utf-8")).decode("utf-8")
+    body = urllib.parse.urlencode(
+        {"grant_type": "refresh_token", "refresh_token": refresh_token}
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        "https://accounts.spotify.com/api/token",
+        data=body,
+        headers={
+            "Authorization": f"Basic {auth}",
+            "Content-Type": "application/x-www-form-urlencoded",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=10) as resp:
+        return json.loads(resp.read().decode("utf-8")).get("access_token")
+
+
+def fetch_spotify_music(cache):
+    client_id = os.environ.get("SPOTIFY_CLIENT_ID", "").strip()
+    client_secret = os.environ.get("SPOTIFY_CLIENT_SECRET", "").strip()
+    refresh_token = os.environ.get("SPOTIFY_REFRESH_TOKEN", "").strip()
+
+    # Chế độ 1: Có Spotify API Secrets -> Lấy đúng bài đang phát / mới nghe
+    if client_id and client_secret and refresh_token:
+        try:
+            token = fetch_spotify_token(client_id, client_secret, refresh_token)
+            if token:
+                headers = {"Authorization": f"Bearer {token}"}
+                req = urllib.request.Request(
+                    "https://api.spotify.com/v1/me/player/currently-playing",
+                    headers=headers,
+                )
+                with urllib.request.urlopen(req, timeout=10) as resp:
+                    if resp.status == 200:
+                        data = json.loads(resp.read().decode("utf-8"))
+                        item = data.get("item")
+                        if item:
+                            dur = max(1, item.get("duration_ms", 1))
+                            prog = min(0.96, max(0.08, data.get("progress_ms", 0) / dur))
+                            artists = ", ".join(a["name"] for a in item.get("artists", []))
+                            return {
+                                "badge": "NOW PLAYING",
+                                "title": item.get("name", DEFAULT_PLAYLIST_NAME),
+                                "artist": artists or "Spotify",
+                                "url": item.get("external_urls", {}).get("spotify", DEFAULT_PLAYLIST_URL),
+                                "progress": round(prog, 2),
+                            }
+
+                req_recent = urllib.request.Request(
+                    "https://api.spotify.com/v1/me/player/recently-played?limit=1",
+                    headers=headers,
+                )
+                with urllib.request.urlopen(req_recent, timeout=10) as resp:
+                    items = json.loads(resp.read().decode("utf-8")).get("items", [])
+                    if items:
+                        track = items[0].get("track", {})
+                        artists = ", ".join(a["name"] for a in track.get("artists", []))
+                        return {
+                            "badge": "RECENTLY PLAYED",
+                            "title": track.get("name", DEFAULT_PLAYLIST_NAME),
+                            "artist": artists or "Spotify",
+                            "url": track.get("external_urls", {}).get("spotify", DEFAULT_PLAYLIST_URL),
+                            "progress": 0.72,
+                        }
+        except Exception:
+            pass
+
+    # Chế độ 2: Không cần API key -> Lấy đúng tên Playlist từ Spotify oEmbed
+    playlist_url = DEFAULT_PLAYLIST_URL
+    try:
+        oembed = "https://open.spotify.com/oembed?url=" + urllib.parse.quote(playlist_url, safe="")
+        req = urllib.request.Request(oembed, headers={"User-Agent": "Tunnn-204-Profile"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            info = json.loads(resp.read().decode("utf-8"))
+            title = info.get("title") or DEFAULT_PLAYLIST_NAME
+            return {
+                "badge": "SPOTIFY PLAYLIST",
+                "title": title,
+                "artist": DEFAULT_PLAYLIST_SUB,
+                "url": playlist_url,
+                "progress": 0.62,
+            }
+    except Exception:
+        return cache
+
+
+def render_vinyl_svg(music):
+    badge = html.escape(clip_text(music.get("badge", "SPOTIFY PLAYLIST"), 18))
+    title = html.escape(clip_text(music.get("title", DEFAULT_PLAYLIST_NAME), 21))
+    artist = html.escape(clip_text(music.get("artist", DEFAULT_PLAYLIST_SUB), 29))
+    prog = min(0.95, max(0.1, float(music.get("progress", 0.62))))
+    bar_total = 232
+    bar_fill = int(bar_total * prog)
+    knob_x = 162 + bar_fill
+
+    svg = f"""<svg width="420" height="175" viewBox="0 0 420 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="vBg" x1="0" y1="0" x2="420" y2="175" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f0f9ff"/>
+      <stop offset="55%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <radialGradient id="discGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="65%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </radialGradient>
+    <linearGradient id="labelGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+    <clipPath id="vClip">
+      <rect width="420" height="175" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .v-badge {{ font: 700 10px 'Segoe UI', system-ui, sans-serif; fill: #0284c7; letter-spacing: 0.9px; }}
+    .v-title {{ font: 800 17.5px 'Segoe UI', system-ui, sans-serif; fill: #1e3a5f; }}
+    .v-artist {{ font: 500 11.5px 'SFMono-Regular', Consolas, monospace; fill: #475569; }}
+    .v-time {{ font: 700 10px 'SFMono-Regular', Consolas, monospace; fill: #0284c7; }}
+
+    .spin {{ animation: spin 5.5s linear infinite; }}
+    .arm {{ animation: armBob 3s ease-in-out infinite; }}
+    .dot-pulse {{ animation: pulse 1.8s ease-in-out infinite; }}
+
+    .b1 {{ animation: eq1 0.9s ease-in-out infinite; }}
+    .b2 {{ animation: eq2 0.7s ease-in-out infinite; }}
+    .b3 {{ animation: eq3 1.05s ease-in-out infinite; }}
+    .b4 {{ animation: eq2 0.8s ease-in-out infinite 0.15s; }}
+    .b5 {{ animation: eq1 0.65s ease-in-out infinite 0.1s; }}
+    .b6 {{ animation: eq3 0.95s ease-in-out infinite 0.2s; }}
+    .b7 {{ animation: eq2 0.75s ease-in-out infinite 0.05s; }}
+    .b8 {{ animation: eq1 0.85s ease-in-out infinite 0.25s; }}
+
+    @keyframes spin {{ from {{ transform: rotate(0deg); }} to {{ transform: rotate(360deg); }} }}
+    @keyframes armBob {{ 0%, 100% {{ transform: rotate(0deg); }} 50% {{ transform: rotate(1.5deg); }} }}
+    @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+    @keyframes eq1 {{ 0%, 100% {{ transform: scaleY(0.25); }} 50% {{ transform: scaleY(1); }} }}
+    @keyframes eq2 {{ 0%, 100% {{ transform: scaleY(0.95); }} 50% {{ transform: scaleY(0.2); }} }}
+    @keyframes eq3 {{ 0%, 100% {{ transform: scaleY(0.45); }} 40% {{ transform: scaleY(0.9); }} 75% {{ transform: scaleY(0.2); }} }}
+  </style>
+
+  <g clip-path="url(#vClip)">
+    <rect width="420" height="175" fill="url(#vBg)"/>
+    <circle cx="385" cy="25" r="90" fill="#bae6fd" opacity="0.45"/>
+    <circle cx="65" cy="160" r="85" fill="#93c5fd" opacity="0.3"/>
+    <rect x="0.75" y="0.75" width="418.5" height="173.5" rx="15.5" stroke="#bae6fd" stroke-width="1.5"/>
+
+    <g transform="translate(82, 88)">
+      <circle cx="3" cy="5" r="56" fill="#0f172a" opacity="0.14"/>
+      <g class="spin">
+        <circle cx="0" cy="0" r="56" fill="url(#discGrad)" stroke="#334155" stroke-width="1.5"/>
+        <circle cx="0" cy="0" r="48" fill="none" stroke="#475569" stroke-width="0.7" opacity="0.55"/>
+        <circle cx="0" cy="0" r="40" fill="none" stroke="#475569" stroke-width="0.7" opacity="0.45"/>
+        <circle cx="0" cy="0" r="32" fill="none" stroke="#475569" stroke-width="0.7" opacity="0.55"/>
+        <path d="M -38 -28 A 47 47 0 0 1 -10 -46" stroke="#bae6fd" stroke-width="2.5" stroke-linecap="round" opacity="0.32"/>
+        <path d="M 38 28 A 47 47 0 0 1 10 46" stroke="#bae6fd" stroke-width="2.5" stroke-linecap="round" opacity="0.25"/>
+        <circle cx="0" cy="0" r="20" fill="url(#labelGrad)" stroke="#e0f2fe" stroke-width="1.5"/>
+        <circle cx="0" cy="0" r="5" fill="#f0f9ff" stroke="#1e3a5f" stroke-width="1.5"/>
+        <circle cx="0" cy="-12" r="2" fill="#f0f9ff" opacity="0.85"/>
+      </g>
+    </g>
+
+    <g transform="translate(136, 30)">
+      <g class="arm">
+        <circle cx="0" cy="0" r="7" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+        <path d="M 0 3 L -4 44 L -16 64" stroke="#64748b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="-21" y="59" width="9" height="13" rx="2" transform="rotate(28 -16 65)" fill="#1e3a5f"/>
+      </g>
+    </g>
+
+    <rect x="162" y="24" width="136" height="22" rx="11" fill="#ffffff" fill-opacity="0.82" stroke="#93c5fd" stroke-width="1"/>
+    <circle class="dot-pulse" cx="174" cy="35" r="3.2" fill="#22c55e"/>
+    <text x="183" y="39" class="v-badge">{badge}</text>
+
+    <text x="162" y="75" class="v-title">{title}</text>
+    <text x="162" y="96" class="v-artist">{artist}</text>
+
+    <g transform="translate(162, 136)">
+      <rect class="b1" x="0"  y="-24" width="5" height="24" rx="2.5" fill="#38bdf8"/>
+      <rect class="b2" x="10" y="-24" width="5" height="24" rx="2.5" fill="#60a5fa"/>
+      <rect class="b3" x="20" y="-24" width="5" height="24" rx="2.5" fill="#3b82f6"/>
+      <rect class="b4" x="30" y="-24" width="5" height="24" rx="2.5" fill="#7dd3fc"/>
+      <rect class="b5" x="40" y="-24" width="5" height="24" rx="2.5" fill="#38bdf8"/>
+      <rect class="b6" x="50" y="-24" width="5" height="24" rx="2.5" fill="#60a5fa"/>
+      <rect class="b7" x="60" y="-24" width="5" height="24" rx="2.5" fill="#93c5fd"/>
+      <rect class="b8" x="70" y="-24" width="5" height="24" rx="2.5" fill="#38bdf8"/>
+      <text x="88" y="-6" class="v-time">OPEN SPOTIFY</text>
+    </g>
+
+    <rect x="162" y="148" width="{bar_total}" height="5" rx="2.5" fill="#bae6fd"/>
+    <rect x="162" y="148" width="{bar_fill}" height="5" rx="2.5" fill="#3b82f6"/>
+    <circle cx="{knob_x}" cy="150.5" r="4.5" fill="#1e3a5f" stroke="#ffffff" stroke-width="1.5"/>
+  </g>
+</svg>
+"""
+    os.makedirs(os.path.dirname(VINYL_SVG), exist_ok=True)
+    with open(VINYL_SVG, "w", encoding="utf-8") as f:
+        f.write(svg)
+
+
+def update_readme_music_link(music):
+    if not os.path.exists(README_PATH):
+        return
+    with open(README_PATH, "r", encoding="utf-8") as f:
+        content = f.read()
+    music_url = music.get("url") or DEFAULT_PLAYLIST_URL
+    new_block = (
+        "<!-- BENTO_ROW_START -->\n"
+        '<div align="center">\n'
+        '  <img src="./assets/weather.svg" width="49%" alt="Weather &amp; Greeting" />\n'
+        f'  <a href="{music_url}" target="_blank">\n'
+        '    <img src="./assets/vinyl.svg" width="49%" alt="Spotify Vinyl Player" />\n'
+        "  </a>\n"
+        "</div>\n"
+        "<!-- BENTO_ROW_END -->"
+    )
+    pattern = r"<!-- BENTO_ROW_START -->.*?<!-- BENTO_ROW_END -->"
+    if re.search(pattern, content, flags=re.DOTALL):
+        updated = re.sub(pattern, lambda _: new_block, content, flags=re.DOTALL)
+        with open(README_PATH, "w", encoding="utf-8") as f:
+            f.write(updated)
+
+
+# ---------------------------------------------------------
+# 3. NUÔI THÚ ẢO CHUNG (MOCHI)
 # ---------------------------------------------------------
 def decay_pet_if_needed(pet):
     now = datetime.now(VN_TZ)
@@ -278,7 +535,7 @@ def render_pet_svg(pet):
     mood = pet["mood"]
     xp = pet["xp"]
     level = pet["level"]
-    last_act = html.escape(pet["last_action"][:56])
+    last_act = html.escape(clip_text(pet["last_action"], 56))
 
     if hunger < 35:
         status_txt, status_col = "Đang đói bụng", "#f97316"
@@ -304,7 +561,7 @@ def render_pet_svg(pet):
             '<circle cx="104.5" cy="113.5" r="1.5" fill="#ffffff"/>'
             '<circle cx="144" cy="115" r="4.5" fill="#1e3a5f"/>'
             '<circle cx="142.5" cy="113.5" r="1.5" fill="#ffffff"/>'
-            '</g>'
+            "</g>"
             '<path d="M 118 124 Q 125 131 132 124" stroke="#1e3a5f" stroke-width="2.5" stroke-linecap="round" fill="none"/>'
         )
         deco = ""
@@ -339,18 +596,9 @@ def render_pet_svg(pet):
     .bounce  {{ animation: bounce 2.6s ease-in-out infinite; }}
     .float-deco {{ animation: deco 2.8s ease-in-out infinite; }}
     .blink   {{ animation: blink 4.2s infinite; transform-origin: 125px 115px; }}
-    @keyframes bounce {{
-      0%, 100% {{ transform: translateY(0px); }}
-      50% {{ transform: translateY(-7px); }}
-    }}
-    @keyframes deco {{
-      0%, 100% {{ transform: translateY(0px); opacity: 0.95; }}
-      50% {{ transform: translateY(-8px); opacity: 0.45; }}
-    }}
-    @keyframes blink {{
-      0%, 94%, 100% {{ transform: scaleY(1); }}
-      97% {{ transform: scaleY(0.1); }}
-    }}
+    @keyframes bounce {{ 0%, 100% {{ transform: translateY(0px); }} 50% {{ transform: translateY(-7px); }} }}
+    @keyframes deco {{ 0%, 100% {{ transform: translateY(0px); opacity: 0.95; }} 50% {{ transform: translateY(-8px); opacity: 0.45; }} }}
+    @keyframes blink {{ 0%, 94%, 100% {{ transform: scaleY(1); }} 97% {{ transform: scaleY(0.1); }} }}
   </style>
 
   <g clip-path="url(#pClip)">
@@ -419,11 +667,16 @@ def main():
     else:
         decay_pet_if_needed(state["pet"])
 
-    weather = fetch_weather(state.get("weather_cache", {"temp": 29, "humidity": 72, "code": 1}))
+    weather = fetch_weather(state["weather_cache"])
     state["weather_cache"] = weather
 
+    music = fetch_spotify_music(state["music_cache"])
+    state["music_cache"] = music
+
     render_weather_svg(weather)
+    render_vinyl_svg(music)
     render_pet_svg(state["pet"])
+    update_readme_music_link(music)
     save_state(state)
 
     if args.reply_file and reply:
