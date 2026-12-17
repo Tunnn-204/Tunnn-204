@@ -1,20 +1,20 @@
 {
   "pet": {
     "name": "Mochi",
-    "hunger": 88,
-    "mood": 92,
+    "hunger": 82,
+    "mood": 88,
     "level": 1,
     "xp": 60,
     "interactions": 4,
     "last_action": "@Tunnn-204 vừa cho Mochi ăn",
-    "last_decay": "2026-12-17T16:18:06.280090+07:00"
+    "last_decay": "2026-12-17T22:56:49.457662+07:00"
   },
   "weather_cache": {
-    "temp": 33,
-    "feels_like": 36,
-    "humidity": 47,
-    "wind": 12,
-    "code": 53
+    "temp": 29,
+    "feels_like": 31,
+    "humidity": 61,
+    "wind": 8,
+    "code": 3
   },
   "music_cache": {
     "badge": "SPOTIFY PLAYLIST",
