@@ -10,10 +10,10 @@
     "last_decay": "2026-12-18T23:25:14.895799+07:00"
   },
   "weather_cache": {
-    "temp": 28,
+    "temp": 27,
     "feels_like": 32,
-    "humidity": 74,
-    "wind": 5,
+    "humidity": 81,
+    "wind": 2,
     "code": 3
   },
   "music_cache": {
