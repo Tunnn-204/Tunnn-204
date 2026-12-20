@@ -2,8 +2,8 @@
   <defs>
     <linearGradient id="wBg" x1="0" y1="0" x2="420" y2="175" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#f0f9ff"/>
-      <stop offset="55%" stop-color="#e0f2fe"/>
-      <stop offset="100%" stop-color="#bae6fd"/>
+      <stop offset="55%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#c7d2fe"/>
     </linearGradient>
     <clipPath id="wClip">
       <rect width="420" height="175" rx="16"/>
@@ -30,22 +30,17 @@
     <rect x="22" y="22" width="136" height="23" rx="11.5" fill="#ffffff" fill-opacity="0.75" stroke="#7dd3fc" stroke-opacity="0.5"/>
     <text x="90" y="37" text-anchor="middle" class="w-badge">TP. HỒ CHÍ MINH</text>
 
-    <text x="22" y="80" class="w-greet">Chào buổi sáng</text>
-    <text x="22" y="104" class="w-clock">10:02 GMT+7 · 20/12/2026</text>
+    <text x="22" y="80" class="w-greet">Chào buổi chiều</text>
+    <text x="22" y="104" class="w-clock">14:28 GMT+7 · 20/12/2026</text>
 
     <rect x="22" y="124" width="268" height="28" rx="10" fill="#ffffff" fill-opacity="0.65" stroke="#93c5fd" stroke-opacity="0.4"/>
-    <text x="34" y="142" class="w-meta">Trời quang · Cảm giác 37°C · Ẩm 60%</text>
+    <text x="34" y="142" class="w-meta">Có mây · Cảm giác 39°C · Ẩm 50%</text>
 
     
           <g class="float-icon">
-            <circle cx="362" cy="55" r="16" fill="#fde047" stroke="#facc15" stroke-width="1.5"/>
-            <g stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round">
-              <line x1="362" y1="30" x2="362" y2="34"/><line x1="362" y1="76" x2="362" y2="80"/>
-              <line x1="337" y1="55" x2="341" y2="55"/><line x1="383" y1="55" x2="387" y2="55"/>
-              <line x1="344" y1="37" x2="347" y2="40"/><line x1="377" y1="70" x2="380" y2="73"/>
-              <line x1="380" y1="37" x2="377" y2="40"/><line x1="347" y1="70" x2="344" y2="73"/>
-            </g>
+            <circle cx="373" cy="46" r="12" fill="#fde047"/>
+            <path d="M 338 70 H 374 A 10 10 0 0 0 374 50 A 13 13 0 0 0 349 47 A 11 11 0 0 0 338 70 Z" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
           </g>
-    <text x="360" y="142" text-anchor="middle" class="w-temp">32°C</text>
+    <text x="360" y="142" text-anchor="middle" class="w-temp">34°C</text>
   </g>
 </svg>
