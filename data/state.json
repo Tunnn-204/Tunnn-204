@@ -1,19 +1,19 @@
 {
   "pet": {
     "name": "Mochi",
-    "hunger": 72,
-    "mood": 64,
+    "hunger": 66,
+    "mood": 60,
     "level": 1,
     "xp": 90,
     "interactions": 6,
     "last_action": "@Tunnn-204 vừa cho Mochi ăn",
-    "last_decay": "2026-12-20T20:39:51.360650+07:00"
+    "last_decay": "2026-12-21T04:50:10.894824+07:00"
   },
   "weather_cache": {
-    "temp": 26,
-    "feels_like": 29,
-    "humidity": 73,
-    "wind": 8,
+    "temp": 25,
+    "feels_like": 27,
+    "humidity": 67,
+    "wind": 11,
     "code": 0
   },
   "music_cache": {
