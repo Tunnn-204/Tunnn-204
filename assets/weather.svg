@@ -31,16 +31,16 @@
     <text x="90" y="37" text-anchor="middle" class="w-badge">TP. HỒ CHÍ MINH</text>
 
     <text x="22" y="80" class="w-greet">Chào buổi sáng</text>
-    <text x="22" y="104" class="w-clock">05:42 GMT+7 · 20/12/2026</text>
+    <text x="22" y="104" class="w-clock">08:37 GMT+7 · 20/12/2026</text>
 
     <rect x="22" y="124" width="268" height="28" rx="10" fill="#ffffff" fill-opacity="0.65" stroke="#93c5fd" stroke-opacity="0.4"/>
-    <text x="34" y="142" class="w-meta">Có mây · Cảm giác 32°C · Ẩm 91%</text>
+    <text x="34" y="142" class="w-meta">Ít mây · Cảm giác 34°C · Ẩm 76%</text>
 
     
           <g class="float-icon">
             <circle cx="373" cy="46" r="12" fill="#fde047"/>
             <path d="M 338 70 H 374 A 10 10 0 0 0 374 50 A 13 13 0 0 0 349 47 A 11 11 0 0 0 338 70 Z" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
           </g>
-    <text x="360" y="142" text-anchor="middle" class="w-temp">26°C</text>
+    <text x="360" y="142" text-anchor="middle" class="w-temp">29°C</text>
   </g>
 </svg>
