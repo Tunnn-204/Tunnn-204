@@ -31,16 +31,21 @@
     <text x="90" y="37" text-anchor="middle" class="w-badge">TP. HỒ CHÍ MINH</text>
 
     <text x="22" y="80" class="w-greet">Chào buổi sáng</text>
-    <text x="22" y="104" class="w-clock">08:37 GMT+7 · 20/12/2026</text>
+    <text x="22" y="104" class="w-clock">10:02 GMT+7 · 20/12/2026</text>
 
     <rect x="22" y="124" width="268" height="28" rx="10" fill="#ffffff" fill-opacity="0.65" stroke="#93c5fd" stroke-opacity="0.4"/>
-    <text x="34" y="142" class="w-meta">Ít mây · Cảm giác 34°C · Ẩm 76%</text>
+    <text x="34" y="142" class="w-meta">Trời quang · Cảm giác 37°C · Ẩm 60%</text>
 
     
           <g class="float-icon">
-            <circle cx="373" cy="46" r="12" fill="#fde047"/>
-            <path d="M 338 70 H 374 A 10 10 0 0 0 374 50 A 13 13 0 0 0 349 47 A 11 11 0 0 0 338 70 Z" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+            <circle cx="362" cy="55" r="16" fill="#fde047" stroke="#facc15" stroke-width="1.5"/>
+            <g stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round">
+              <line x1="362" y1="30" x2="362" y2="34"/><line x1="362" y1="76" x2="362" y2="80"/>
+              <line x1="337" y1="55" x2="341" y2="55"/><line x1="383" y1="55" x2="387" y2="55"/>
+              <line x1="344" y1="37" x2="347" y2="40"/><line x1="377" y1="70" x2="380" y2="73"/>
+              <line x1="380" y1="37" x2="377" y2="40"/><line x1="347" y1="70" x2="344" y2="73"/>
+            </g>
           </g>
-    <text x="360" y="142" text-anchor="middle" class="w-temp">29°C</text>
+    <text x="360" y="142" text-anchor="middle" class="w-temp">32°C</text>
   </g>
 </svg>
