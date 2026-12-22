@@ -1,9 +1,9 @@
 <svg width="420" height="175" viewBox="0 0 420 175" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="wBg" x1="0" y1="0" x2="420" y2="175" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#f0f9ff"/>
+      <stop offset="0%" stop-color="#ecfeff"/>
       <stop offset="55%" stop-color="#e0f2fe"/>
-      <stop offset="100%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#bfdbfe"/>
     </linearGradient>
     <clipPath id="wClip">
       <rect width="420" height="175" rx="16"/>
@@ -30,17 +30,16 @@
     <rect x="22" y="22" width="136" height="23" rx="11.5" fill="#ffffff" fill-opacity="0.75" stroke="#7dd3fc" stroke-opacity="0.5"/>
     <text x="90" y="37" text-anchor="middle" class="w-badge">TP. HỒ CHÍ MINH</text>
 
-    <text x="22" y="80" class="w-greet">Chào buổi sáng</text>
-    <text x="22" y="104" class="w-clock">06:23 GMT+7 · 22/12/2026</text>
+    <text x="22" y="80" class="w-greet">Chào buổi trưa</text>
+    <text x="22" y="104" class="w-clock">11:01 GMT+7 · 22/12/2026</text>
 
     <rect x="22" y="124" width="268" height="28" rx="10" fill="#ffffff" fill-opacity="0.65" stroke="#93c5fd" stroke-opacity="0.4"/>
-    <text x="34" y="142" class="w-meta">Ít mây · Cảm giác 26°C · Ẩm 71%</text>
+    <text x="34" y="142" class="w-meta">Nhiều mây · Cảm giác 35°C · Ẩm 50%</text>
 
     
-          <g class="float-icon">
-            <circle cx="373" cy="46" r="12" fill="#fde047"/>
-            <path d="M 338 70 H 374 A 10 10 0 0 0 374 50 A 13 13 0 0 0 349 47 A 11 11 0 0 0 338 70 Z" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
-          </g>
-    <text x="360" y="142" text-anchor="middle" class="w-temp">24°C</text>
+      <g class="float-icon">
+        <path d="M 336 69 H 376 A 10 10 0 0 0 376 49 A 14 14 0 0 0 349 46 A 11 11 0 0 0 336 69 Z" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+      </g>
+    <text x="360" y="142" text-anchor="middle" class="w-temp">31°C</text>
   </g>
 </svg>
