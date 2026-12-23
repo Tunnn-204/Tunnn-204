@@ -1,11 +1,11 @@
 {
   "pet": {
     "name": "Mochi",
-    "hunger": 46,
-    "mood": 38,
+    "hunger": 68,
+    "mood": 44,
     "level": 2,
-    "xp": 5,
-    "interactions": 7,
+    "xp": 20,
+    "interactions": 8,
     "last_action": "@Tunnn-204 vừa cho Mochi ăn",
     "last_decay": "2026-12-23T11:23:26.849420+07:00"
   },

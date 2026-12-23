@@ -31,7 +31,7 @@
     <text x="90" y="37" text-anchor="middle" class="w-badge">TP. HỒ CHÍ MINH</text>
 
     <text x="22" y="80" class="w-greet">Chào buổi chiều</text>
-    <text x="22" y="104" class="w-clock">17:00 GMT+7 · 23/12/2026</text>
+    <text x="22" y="104" class="w-clock">17:01 GMT+7 · 23/12/2026</text>
 
     <rect x="22" y="124" width="268" height="28" rx="10" fill="#ffffff" fill-opacity="0.65" stroke="#93c5fd" stroke-opacity="0.4"/>
     <text x="34" y="142" class="w-meta">Mưa phùn nhẹ · Cảm giác 36°C · Ẩm 45%</text>
