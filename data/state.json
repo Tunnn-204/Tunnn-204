@@ -10,9 +10,9 @@
     "last_decay": "2026-12-24T01:31:59.943305+07:00"
   },
   "weather_cache": {
-    "temp": 27,
-    "feels_like": 32,
-    "humidity": 77,
+    "temp": 25,
+    "feels_like": 30,
+    "humidity": 86,
     "wind": 5,
     "code": 3
   },
