@@ -1,9 +1,9 @@
 <svg width="420" height="175" viewBox="0 0 420 175" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="wBg" x1="0" y1="0" x2="420" y2="175" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ecfeff"/>
-      <stop offset="55%" stop-color="#e0f2fe"/>
-      <stop offset="100%" stop-color="#bfdbfe"/>
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="55%" stop-color="#1e3a5f"/>
+      <stop offset="100%" stop-color="#172554"/>
     </linearGradient>
     <clipPath id="wClip">
       <rect width="420" height="175" rx="16"/>
@@ -11,10 +11,10 @@
   </defs>
   <style>
     .w-badge { font: 700 10px 'Segoe UI', system-ui, sans-serif; fill: #38bdf8; letter-spacing: 0.9px; }
-    .w-greet { font: 800 22px 'Segoe UI', system-ui, sans-serif; fill: #1e3a5f; }
-    .w-clock { font: 600 12.5px 'SFMono-Regular', Consolas, monospace; fill: #475569; }
-    .w-temp  { font: 800 38px 'Segoe UI', system-ui, sans-serif; fill: #2563eb; }
-    .w-meta  { font: 600 11px 'Segoe UI', system-ui, sans-serif; fill: #475569; }
+    .w-greet { font: 800 22px 'Segoe UI', system-ui, sans-serif; fill: #f0f9ff; }
+    .w-clock { font: 600 12.5px 'SFMono-Regular', Consolas, monospace; fill: #bae6fd; }
+    .w-temp  { font: 800 38px 'Segoe UI', system-ui, sans-serif; fill: #7dd3fc; }
+    .w-meta  { font: 600 11px 'Segoe UI', system-ui, sans-serif; fill: #bae6fd; }
     .float-icon { animation: floatY 3.8s ease-in-out infinite; }
     @keyframes floatY {
       0%, 100% { transform: translateY(0px); }
@@ -25,27 +25,22 @@
     <rect width="420" height="175" fill="url(#wBg)"/>
     <circle cx="370" cy="40" r="85" fill="#7dd3fc" opacity="0.18"/>
     <circle cx="40" cy="165" r="75" fill="#60a5fa" opacity="0.16"/>
-    <rect x="0.75" y="0.75" width="418.5" height="173.5" rx="15.5" stroke="#bae6fd" stroke-opacity="0.65" stroke-width="1.5"/>
+    <rect x="0.75" y="0.75" width="418.5" height="173.5" rx="15.5" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.5"/>
 
-    <rect x="22" y="22" width="136" height="23" rx="11.5" fill="#ffffff" fill-opacity="0.75" stroke="#7dd3fc" stroke-opacity="0.5"/>
+    <rect x="22" y="22" width="136" height="23" rx="11.5" fill="#0f172a" fill-opacity="0.75" stroke="#7dd3fc" stroke-opacity="0.5"/>
     <text x="90" y="37" text-anchor="middle" class="w-badge">TP. HỒ CHÍ MINH</text>
 
-    <text x="22" y="80" class="w-greet">Chào buổi trưa</text>
-    <text x="22" y="104" class="w-clock">11:30 GMT+7 · 24/12/2026</text>
+    <text x="22" y="80" class="w-greet">Chào buổi tối</text>
+    <text x="22" y="104" class="w-clock">19:03 GMT+7 · 24/12/2026</text>
 
-    <rect x="22" y="124" width="268" height="28" rx="10" fill="#ffffff" fill-opacity="0.65" stroke="#93c5fd" stroke-opacity="0.4"/>
-    <text x="34" y="142" class="w-meta">Trời quang · Cảm giác 39°C · Ẩm 51%</text>
+    <rect x="22" y="124" width="268" height="28" rx="10" fill="#0f172a" fill-opacity="0.65" stroke="#93c5fd" stroke-opacity="0.4"/>
+    <text x="34" y="142" class="w-meta">Mưa phùn nhẹ · Cảm giác 35°C · Ẩm 69%</text>
 
     
           <g class="float-icon">
-            <circle cx="362" cy="55" r="16" fill="#fde047" stroke="#facc15" stroke-width="1.5"/>
-            <g stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round">
-              <line x1="362" y1="30" x2="362" y2="34"/><line x1="362" y1="76" x2="362" y2="80"/>
-              <line x1="337" y1="55" x2="341" y2="55"/><line x1="383" y1="55" x2="387" y2="55"/>
-              <line x1="344" y1="37" x2="347" y2="40"/><line x1="377" y1="70" x2="380" y2="73"/>
-              <line x1="380" y1="37" x2="377" y2="40"/><line x1="347" y1="70" x2="344" y2="73"/>
-            </g>
+            <path d="M 338 68 H 376 A 10 10 0 0 0 376 48 A 14 14 0 0 0 349 45 A 11 11 0 0 0 338 68 Z" fill="#e0f2fe" stroke="#60a5fa" stroke-width="1.4"/>
+            <line x1="348" y1="73" x2="345" y2="82" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/><line x1="360" y1="74" x2="357" y2="84" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round"/><line x1="372" y1="73" x2="369" y2="82" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
           </g>
-    <text x="360" y="142" text-anchor="middle" class="w-temp">33°C</text>
+    <text x="360" y="142" text-anchor="middle" class="w-temp">30°C</text>
   </g>
 </svg>
