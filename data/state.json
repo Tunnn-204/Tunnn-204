@@ -10,11 +10,11 @@
     "last_decay": "2026-12-26T01:11:56.772750+07:00"
   },
   "weather_cache": {
-    "temp": 27,
-    "feels_like": 32,
-    "humidity": 82,
-    "wind": 3,
-    "code": 3
+    "temp": 25,
+    "feels_like": 28,
+    "humidity": 77,
+    "wind": 9,
+    "code": 0
   },
   "music_cache": {
     "badge": "SPOTIFY PLAYLIST",
