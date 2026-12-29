@@ -7,13 +7,13 @@
     "xp": 20,
     "interactions": 8,
     "last_action": "@Tunnn-204 vừa cho Mochi ăn",
-    "last_decay": "2026-12-29T04:18:29.781990+07:00"
+    "last_decay": "2026-12-29T10:51:05.761082+07:00"
   },
   "weather_cache": {
-    "temp": 23,
-    "feels_like": 24,
-    "humidity": 69,
-    "wind": 8,
+    "temp": 30,
+    "feels_like": 34,
+    "humidity": 50,
+    "wind": 6,
     "code": 3
   },
   "music_cache": {
