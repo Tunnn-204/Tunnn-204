@@ -7,14 +7,14 @@
     "xp": 20,
     "interactions": 8,
     "last_action": "@Tunnn-204 vừa cho Mochi ăn",
-    "last_decay": "2026-12-31T09:52:52.177522+07:00"
+    "last_decay": "2026-12-31T17:02:31.598623+07:00"
   },
   "weather_cache": {
-    "temp": 31,
-    "feels_like": 35,
-    "humidity": 58,
-    "wind": 8,
-    "code": 3
+    "temp": 33,
+    "feels_like": 36,
+    "humidity": 48,
+    "wind": 7,
+    "code": 2
   },
   "music_cache": {
     "badge": "SPOTIFY PLAYLIST",
